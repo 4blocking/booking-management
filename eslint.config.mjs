@@ -25,8 +25,21 @@ export default defineConfig(
       'no-console': 'error',
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/no-floating-promises': 'warn',
+      // allows `const { _id, __v, ...rest } = obj` to drop fields
+      '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
       complexity: ['warn', 15],
       'max-lines': ['warn', 400],
     },
+  },
+  {
+    // Tests: `expect(mock.method).toHaveBeenCalled()` is the normal Jest style,
+    // and the mocked methods never use `this`, so this rule only adds noise here.
+    files: ['**/*.spec.ts', 'test/**/*.ts'],
+    rules: { '@typescript-eslint/unbound-method': 'off' },
+  },
+  {
+    // Phase 1 exercises: console.log is fine here (never in src/)
+    files: ['scratch/**/*.ts'],
+    rules: { 'no-console': 'off' },
   },
 );

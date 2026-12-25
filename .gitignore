@@ -25,6 +25,7 @@ crash.log
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
 .idea/
 
 # logs
@@ -33,3 +34,6 @@ npm-debug.log*
 
 # files dropped here by the Claude desktop app
 Claude outputs/
+
+# personal TypeScript exercises (Phase 1), not part of the app
+scratch/
